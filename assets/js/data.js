@@ -522,7 +522,26 @@
       url: 'https://gonex-website.vercel.app'
     },
 
-    // Tools listed on the CV (S1). The CV says "Google Workplace"; the product is Google Workspace.
-    cvTools: ['Visual Studio', 'Google Workspace', 'Microsoft Office (Word, Excel, PowerPoint, Access)']
+    // Tools: Visual Studio, Google Workspace and Microsoft Office are from the CV (S1); the rest were added by the
+    // owner on 2026-11-28 (S7). Grouped: editors, OS/terminal, version control, databases, hosting, design, office.
+    tools: [
+      'Visual Studio',
+      'Visual Studio Code',
+      'Linux',
+      'Ubuntu terminal',
+      'Git',
+      'GitHub',
+      'GitLab',
+      'MSSQL',
+      'PostgreSQL',
+      'MongoDB',
+      'Supabase',
+      'Docker',
+      'Vercel',
+      'MonsterASP.NET',
+      'Figma',
+      'Google Workspace',
+      'Microsoft Office (Word, Excel, PowerPoint, Access)'
+    ]
   };
 });

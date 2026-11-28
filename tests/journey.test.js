@@ -120,7 +120,9 @@ test('every distinct stack item renders; tools render without "Used in"; icons o
     const text = await tools.textContent();
     assert.ok(text.includes('Visual Studio'));
     assert.ok(text.includes('Microsoft Office'));
-    assert.equal(await tools.locator('.skill').count(), SITE.cvTools.length);
+    assert.ok(text.includes('Visual Studio Code'));
+    assert.ok(text.includes('MonsterASP.NET'));
+    assert.equal(await tools.locator('.skill').count(), SITE.tools.length);
     assert.equal(await tools.locator('.skill__used').count(), 0);
     // Every icon is a Devicon class, and chips without one are plain text.
     const icons = await page.$$eval('#skills .skill i', (is) => is.map((i) => i.className));

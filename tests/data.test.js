@@ -351,7 +351,25 @@ test('hero roles, approach and CV tools are the given values', () => {
     'I value clarity, structure, and scalability, and I aim to write code that is both practical and maintainable.',
     'I approach every project with discipline, curiosity, and a mindset of continuous improvement.',
   ]);
-  assert.deepStrictEqual(SITE.cvTools, ['Visual Studio', 'Google Workspace', 'Microsoft Office (Word, Excel, PowerPoint, Access)']);
+  assert.deepStrictEqual(SITE.tools, [
+    'Visual Studio',
+    'Visual Studio Code',
+    'Linux',
+    'Ubuntu terminal',
+    'Git',
+    'GitHub',
+    'GitLab',
+    'MSSQL',
+    'PostgreSQL',
+    'MongoDB',
+    'Supabase',
+    'Docker',
+    'Vercel',
+    'MonsterASP.NET',
+    'Figma',
+    'Google Workspace',
+    'Microsoft Office (Word, Excel, PowerPoint, Access)'
+  ]);
 });
 
 test('about is three first-person paragraphs; services are the three S3 cards', () => {

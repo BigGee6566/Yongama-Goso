@@ -417,7 +417,18 @@
     'C#': 'devicon-csharp-plain',
     'Docker': 'devicon-docker-plain',
     'Git': 'devicon-git-plain',
-    'Visual Studio': 'devicon-visualstudio-plain'
+    'Visual Studio': 'devicon-visualstudio-plain',
+    // Tools group (each class checked against devicon@2.17.0's stylesheet; MonsterASP.NET has none, so it stays a text chip)
+    'Visual Studio Code': 'devicon-vscode-plain',
+    'Linux': 'devicon-linux-plain',
+    'Ubuntu terminal': 'devicon-ubuntu-plain',
+    'GitHub': 'devicon-github-original',
+    'GitLab': 'devicon-gitlab-plain',
+    'MSSQL': 'devicon-microsoftsqlserver-plain',
+    'MongoDB': 'devicon-mongodb-plain',
+    'Supabase': 'devicon-supabase-plain',
+    'Vercel': 'devicon-vercel-original',
+    'Figma': 'devicon-figma-plain'
   };
 
   // One chip. `used` (project titles) is optional: with it, the chip has a
@@ -443,7 +454,7 @@
     return '<div class="skill-group" data-group="built-with"><h3 class="skill-group__title">Built with</h3>' +
       '<ul class="skills">' + chips.join('') + '</ul></div>' +
       '<div class="skill-group" data-group="tools"><h3 class="skill-group__title">Tools</h3>' +
-      '<ul class="skills">' + site.cvTools.map(function (t) { return skillChipHTML(t); }).join('') + '</ul></div>';
+      '<ul class="skills">' + site.tools.map(function (t) { return skillChipHTML(t); }).join('') + '</ul></div>';
   }
 
   function initJourney() {
