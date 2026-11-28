@@ -41,24 +41,23 @@ test('has the six anchored sections in order, one h1, and no console errors (htt
   });
 });
 
-test('timeline starts in 2020 and ends with unconfirmed dates marked as pending', async () => {
+test('timeline starts in 2020, runs in date order and ends with the Oct 2026 mentor role; any pending entry is marked', async () => {
   await onJourney(async (page) => {
     const items = page.locator('#growth .timeline__item');
     assert.equal(await items.count(), SITE.timeline.length);
     assert.ok((await items.first().textContent()).includes('2020'));
-    const last = items.last();
-    assert.ok((await last.textContent()).includes('Date to be confirmed'));
-    assert.ok((await items.nth(-2).textContent()).includes('Date to be confirmed'));
-    assert.ok(await page.locator('#growth .timeline__item--pending').count() >= 2);
+    assert.ok((await items.last().textContent()).includes('17–18 Oct 2026'));
+    assert.equal(await page.locator('#growth .timeline__item--pending').count(),
+      SITE.timeline.filter((t) => t.sort === '9999').length);
   });
 });
 
-test('work and venture entries sit under Experience, the 5 events under Events', async () => {
+test('work and venture entries sit under Experience, the 6 events under Events', async () => {
   await onJourney(async (page) => {
     const work = SITE.experiences.filter((e) => e.kind !== 'event').length;
     assert.equal(await page.locator('#experience .exp-card').count(), work);
-    assert.equal(await page.locator('#events .exp-card').count(), 5);
-    assert.equal(await page.locator('#events .exp-card[data-kind="event"]').count(), 5);
+    assert.equal(await page.locator('#events .exp-card').count(), 6);
+    assert.equal(await page.locator('#events .exp-card[data-kind="event"]').count(), 6);
   });
 });
 

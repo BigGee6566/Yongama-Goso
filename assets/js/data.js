@@ -3,6 +3,7 @@
    Every fact traces to a source (see the design spec, section 2):
      S1 his latest CV, S2 his biography and business profile, S3 the old site's index.html,
      S5 the project repos (README, code), S6 the live deployments.
+     S7 facts the owner supplied directly in conversation on 2026-11-28 (event, founding and programme dates).
    Anything without a source is left out, or shown as "Date to be confirmed".
 
    The wrapper below is the "UMD" pattern: the same file works in two places.
@@ -294,7 +295,7 @@
         title: 'Human Rights Hackathon',
         tag: 'Hackathon',
         org: '',
-        when: PENDING,
+        when: '21–23 Mar 2025',  // S7
         subtitle: 'Civic tech and social impact builds',
         description: 'I teamed up with other participants to design and prototype solutions that improve access to human rights resources. I focused on UI structure, clear content hierarchy, and a smooth demo flow for the final presentation.',
         highlights: [
@@ -312,7 +313,7 @@
         title: 'Telkom10X Hackathon',
         tag: 'Hackathon',
         org: '',
-        when: PENDING,
+        when: '19–21 Sep 2025',  // S7
         subtitle: 'Innovation sprint and 10x thinking',
         description: 'We explored bold ideas and built rapid prototypes under tight deadlines. I contributed to front-end layout, feature prioritization, and refining the experience for a clear final demo.',
         highlights: [
@@ -330,7 +331,7 @@
         title: 'UCT Cortex Hub Fintech Hackathon',
         tag: 'Hackathon',
         org: '',
-        when: PENDING,
+        when: '25–30 Jan 2026',  // S7
         subtitle: 'Fintech solutions and product labs',
         description: 'We worked on fintech ideas, mapped user journeys, and built a prototype that explained the flow clearly. I focused on UI clarity, onboarding steps, and preparing a strong demo narrative.',
         highlights: [
@@ -348,7 +349,7 @@
         title: 'StartUpGrind All-Star Pitch Battle',
         tag: 'Pitch Battle',
         org: 'Startup Grind East London',
-        when: PENDING,
+        when: '18 Sep 2025',  // S7
         subtitle: 'Live pitches and founder feedback',
         description: 'I took part in an all-star pitch battle where we refined our storytelling, product value, and delivery. I worked on the narrative, visuals, and demo flow to make the pitch clear and memorable.',
         highlights: [
@@ -359,6 +360,20 @@
         cover: 'media/events/startup-grind/01-640.webp',
         hero: 'media/events/startup-grind/07-1400.webp',
         gallery: gallery('startup-grind', 9)
+      },
+      {
+        id: 'startupgrind-all-star-pitch-battle-2026',
+        kind: 'event',
+        title: 'Startup Grind All-Star Pitch Battle 2026',
+        tag: 'Finalist',
+        org: 'Startup Grind East London',
+        when: '29 Sep 2026',  // S7
+        subtitle: 'Finalist, with Gonex Innovation Hub',
+        description: 'Gonex Innovation Hub was a finalist in the East London Startup Grind All-Star Pitch Battle.',  // S2
+        highlights: [
+          'Finalist in the East London Startup Grind All-Star Pitch Battle, with Gonex Innovation Hub.'
+        ],
+        gallery: []
       },
       {
         id: 'inter-university-hackathon',
@@ -399,7 +414,7 @@
         title: 'Founder & Programme Facilitator',
         tag: 'Work',
         org: 'Gonex Innovation Hub NPC, Sterkspruit, Eastern Cape',
-        when: PENDING,
+        when: '23 Mar – 15 Jul 2026',  // S7: programme facilitation
         subtitle: 'A community-driven nonprofit in the Joe Gqabi District',
         description: 'I founded Gonex Innovation Hub NPC in Sterkspruit and facilitated its first programmes.',
         highlights: [
@@ -414,13 +429,13 @@
         title: 'Gonex Innovation Hub',
         tag: 'Venture',
         org: 'Gonex Innovation Hub NPC and Gonex Hub (Pty) Ltd',
-        when: PENDING,
+        when: 'Since 26 Feb 2026',  // S7: founding date
         subtitle: 'A youth-led digital skills and enterprise development organisation',
         description: 'Founded in Sterkspruit, Eastern Cape, Gonex provides accessible digital skills training, entrepreneurship support and career development opportunities to young people and women, particularly in underserved communities.',
         highlights: [
           'Brings digital skills and entrepreneurship programmes directly to schools and communities.',
           '2nd place, Social Impact Business category, University of Fort Hare internal EDHE/ABSA InnoVarsity competition, qualifying for the Eastern Cape Regional Round.',
-          'Finalist, East London Startup Grind All-Star Pitch Battle.'
+          'Finalist, East London Startup Grind All-Star Pitch Battle (29 Sep 2026).'
         ],
         gallery: []
       }
@@ -431,13 +446,18 @@
     timeline: [
       { when: '2020–2022', sort: '2020-01', title: 'National Senior Certificate', detail: 'Tlokweng Senior Secondary School', source: 'S1' },
       { when: '2023–2026', sort: '2023-01', title: 'BCom (Information Systems)', detail: 'University of Fort Hare (completed)', source: 'S1, S2' },
+      { when: '21–23 Mar 2025', sort: '2025-03', title: 'Human Rights Hackathon', detail: 'Civic tech and social impact builds', source: 'S3, S7' },
       { when: '23 Jul 2025', sort: '2025-07', title: 'Certificate in Full Stack Development', detail: 'FNB App Academy 2025 (issued by IT Varsity)', source: 'S1' },
       { when: 'Sep 2025 – Sep 2026', sort: '2025-09', title: 'Software Developer (IT support)', detail: 'Youth@Work, YES Programme sponsored by Fairtree Asset Management', source: 'S1' },
+      { when: '18 Sep 2025', sort: '2025-09', title: 'Startup Grind All-Star Pitch Battle', detail: 'Live pitches and founder feedback', source: 'S3, S7' },
+      { when: '19–21 Sep 2025', sort: '2025-09', title: 'Telkom10X Hackathon', detail: 'Innovation sprint and 10x thinking', source: 'S3, S7' },
       { when: '12–31 Jan 2026', sort: '2026-01', title: 'UCT–Cortex Hub Fintech Lab 2026 Summer School', detail: 'The Cortex Hub, East London', source: 'S1' },
+      { when: '25–30 Jan 2026', sort: '2026-01', title: 'UCT Cortex Hub Fintech Hackathon', detail: 'Fintech solutions and product labs', source: 'S3, S7' },
+      { when: '26 Feb 2026', sort: '2026-02', title: 'Founded Gonex Innovation Hub NPC, Sterkspruit', detail: 'A community-driven nonprofit in the Joe Gqabi District', source: 'S1, S2, S7' },
+      { when: '23 Mar – 15 Jul 2026', sort: '2026-03', title: 'Programme Facilitator, Gonex Innovation Hub', detail: 'Facilitated the hub\'s first programmes', source: 'S1, S7' },
       { when: '1 Aug 2026', sort: '2026-08', title: 'Completed the 12-month YES Quality Work Experience Programme', detail: '', source: 'S1' },
-      { when: '17–18 Oct 2026', sort: '2026-10', title: 'Mentor, Inter-University Hackathon', detail: 'Eduvos, UFH, WSU and NMU, at The Cortex Hub', source: 'S1' },
-      { when: PENDING, sort: '9999', title: 'Founded Gonex Innovation Hub NPC, Sterkspruit', detail: 'Facilitated its first 8-week programme', source: 'S1, S2' },
-      { when: PENDING, sort: '9999', title: 'Hackathons & pitch events', detail: 'Human Rights Hackathon, Telkom10X Hackathon, UCT Cortex Hub Fintech Hackathon, Startup Grind All-Star Pitch Battle', source: 'S3' }
+      { when: '29 Sep 2026', sort: '2026-09', title: 'Finalist, Startup Grind All-Star Pitch Battle', detail: 'East London, with Gonex Innovation Hub', source: 'S2, S7' },
+      { when: '17–18 Oct 2026', sort: '2026-10', title: 'Mentor, Inter-University Hackathon', detail: 'Eduvos, UFH, WSU and NMU, at The Cortex Hub', source: 'S1' }
     ],
 
     // Recognition, exactly spec §10 (S1, S2, S3).
@@ -451,7 +471,7 @@
       {
         title: 'Finalist, East London Startup Grind All-Star Pitch Battle',
         detail: 'With Gonex Innovation Hub.',
-        when: PENDING,
+        when: '29 Sep 2026',  // S7
         source: 'S2, S3'
       },
       {

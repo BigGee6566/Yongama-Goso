@@ -25,7 +25,7 @@ test('filterProjects', () => {
 
 test('computeCounters', () => {
   const c = R.computeCounters(SITE);
-  assert.deepEqual(c.map(x => x.value), [9, 5, 8, 6]);
+  assert.deepEqual(c.map(x => x.value), [9, 6, 8, 6]);
   assert.deepEqual(c.map(x => x.label), ['Public projects on GitHub', 'Hackathons & pitch events', 'Certifications', 'Languages spoken']);
 });
 
@@ -143,14 +143,16 @@ test('experienceCardHTML', () => {
 });
 
 test('timelineHTML sorts pending last', () => {
-  const h = R.timelineHTML(SITE.timeline);
+  // The real timeline is now fully dated, so add one pending entry to prove pending rows sort last.
+  const timeline = [...SITE.timeline, { when: 'Date to be confirmed', sort: '9999', title: 'Pending fixture', detail: '' }];
+  const h = R.timelineHTML(timeline);
   assert.ok(h.startsWith('<ol class="timeline">'));
   const dated = h.split('Date to be confirmed');
-  const lastDatedIdx = Math.max(...SITE.timeline.filter(e => e.sort !== '9999').map(e => h.indexOf(R.escapeHTML(e.title))));
-  const firstPendingIdx = Math.min(...SITE.timeline.filter(e => e.sort === '9999').map(e => h.indexOf(R.escapeHTML(e.title))));
+  const lastDatedIdx = Math.max(...timeline.filter(e => e.sort !== '9999').map(e => h.indexOf(R.escapeHTML(e.title))));
+  const firstPendingIdx = Math.min(...timeline.filter(e => e.sort === '9999').map(e => h.indexOf(R.escapeHTML(e.title))));
   assert.ok(dated.length > 1);
   assert.ok(lastDatedIdx < firstPendingIdx);
-  assert.equal((h.match(/timeline__item--pending/g) || []).length, SITE.timeline.filter(e => e.sort === '9999').length);
+  assert.equal((h.match(/timeline__item--pending/g) || []).length, timeline.filter(e => e.sort === '9999').length);
   const small = R.timelineHTML([
     { when: 'B', sort: '2020-02', title: 'b', detail: '' },
     { when: 'A', sort: '2020-01', title: 'a', detail: 'd' }

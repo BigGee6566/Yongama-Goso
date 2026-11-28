@@ -186,9 +186,9 @@ test('each demo clip is at most 2,621,440 bytes', () => {
   }
 });
 
-test('experiences: 5 events, 2 work entries and 1 venture', () => {
+test('experiences: 6 events, 2 work entries and 1 venture', () => {
   const kinds = SITE.experiences.map((e) => e.kind);
-  assert.strictEqual(kinds.filter((k) => k === 'event').length, 5);
+  assert.strictEqual(kinds.filter((k) => k === 'event').length, 6);
   assert.strictEqual(kinds.filter((k) => k === 'work').length, 2);
   assert.strictEqual(kinds.filter((k) => k === 'venture').length, 1);
   const ids = SITE.experiences.map((e) => e.id);
@@ -217,6 +217,17 @@ test('the 4 S3 events use their manifest galleries, cover and hero', () => {
   }
 });
 
+test('Startup Grind: the 2025 edition keeps its photos; the 2026 finalist place is dated and has none yet', () => {
+  const y2025 = SITE.experiences.find((x) => x.id === 'startupgrind-all-star-pitch-battle');
+  const y2026 = SITE.experiences.find((x) => x.id === 'startupgrind-all-star-pitch-battle-2026');
+  assert.strictEqual(y2025.when, '18 Sep 2025');
+  assert.ok(y2025.gallery.length > 0);
+  assert.strictEqual(y2026.kind, 'event');
+  assert.strictEqual(y2026.when, '29 Sep 2026');
+  assert.deepStrictEqual(y2026.gallery, []);
+  assert.ok(SITE.recognition.some((r) => r.when === '29 Sep 2026' && /Finalist, East London Startup Grind/.test(r.title)));
+});
+
 test('the inter-university hackathon is a mentor event dated with an en dash, and has no photos yet', () => {
   const e = SITE.experiences.find((x) => x.id === 'inter-university-hackathon');
   assert.ok(e, 'missing inter-university-hackathon');
@@ -230,10 +241,11 @@ test('the inter-university hackathon is a mentor event dated with an en dash, an
     'recognition must list the mentor role with the en-dash date');
 });
 
-test('the Gonex founder role has no known date, so it says "Date to be confirmed"; its 8 weeks stay in the highlights', () => {
+test('the Gonex founder card carries the programme-facilitation dates the owner gave (S7); its 8 weeks stay in the highlights', () => {
   const e = SITE.experiences.find((x) => x.id === 'gonex-founder');
   assert.ok(e, 'missing gonex-founder');
-  assert.strictEqual(e.when, PENDING);
+  assert.strictEqual(e.when, '23 Mar – 15 Jul 2026');
+  assert.ok(SITE.timeline.some((t) => t.when === '26 Feb 2026' && /Founded Gonex Innovation Hub/.test(t.title)), 'founding date on the timeline');
   assert.ok(e.highlights.some((h) => /8 weeks/.test(h)), 'the 8-week programme is still mentioned');
 });
 
@@ -283,7 +295,7 @@ test('timeline: dated entries sort by YYYY-MM, pending ones say "Date to be conf
     if (t.when === PENDING) assert.strictEqual(t.sort, '9999', t.title);
     else assert.match(t.sort, /^\d{4}-(0[1-9]|1[0-2])$/, `${t.title}: bad sort ${t.sort}`);
     if (t.sort === '9999') assert.strictEqual(t.when, PENDING, t.title);
-    assert.match(t.source, /^S[1-6](, S[1-6])*$/, `${t.title}: bad source ${t.source}`);
+    assert.match(t.source, /^S[1-7](, S[1-7])*$/, `${t.title}: bad source ${t.source}`);
   }
 });
 
@@ -310,7 +322,7 @@ test('capability titles match the site footer exactly, each with one sourced sen
   for (const c of SITE.capabilities) {
     assert.ok(c.icon, `${c.title}: no icon`);
     assert.match(c.text, /^[^.]+(\.[^\s.][^.]*)*\.$/, `${c.title}: text must be one sentence`);
-    assert.match(c.source, /^S[1-6](, S[1-6])*$/, `${c.title}: bad source`);
+    assert.match(c.source, /^S[1-7](, S[1-7])*$/, `${c.title}: bad source`);
   }
 });
 
@@ -359,11 +371,11 @@ test('Gonex: two summary paragraphs, the vision verbatim, and the site URL', () 
   assert.strictEqual(SITE.gonex.url, 'https://gonex-website.vercel.app');
 });
 
-test('counter inputs: 9 public repos, 5 events, 8 certificates, 6 languages', () => {
+test('counter inputs: 9 public repos, 6 events, 8 certificates, 6 languages', () => {
   assert.deepStrictEqual([
     SITE.projects.filter((p) => p.repo).length,
     SITE.experiences.filter((e) => e.kind === 'event').length,
     SITE.certificates.length,
     SITE.languages.length,
-  ], [9, 5, 8, 6]);
+  ], [9, 6, 8, 6]);
 });
